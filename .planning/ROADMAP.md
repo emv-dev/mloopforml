@@ -102,7 +102,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Scaffold & Packaging Pipeline | 2/2 | Complete | 2026-03-07 |
-| 2. Parameter Space & Results Layer | 0/? | Not started | — |
+| 2. Parameter Space & Results Layer | 0/1 | Planned | — |
 | 3. Neural Net Surrogate | 0/? | Not started | — |
 | 4. Optimizer Loop, Public API & Example | 0/? | Not started | — |
 
