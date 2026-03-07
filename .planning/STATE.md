@@ -21,7 +21,7 @@ progress:
 
 **Core value:** A researcher can `pip install mloopforml`, write a decorator with parameter ranges, and have a working hyperparameter optimization loop running in under 5 minutes — without learning a framework.
 
-**Current focus:** Phase 2 — Parameter Space & Results Layer
+**Current focus:** Phase 3 — M-LOOP Integration & Example
 
 ---
 
@@ -38,10 +38,9 @@ progress:
 ```
 Phase 1 [██████████] 100% (2/2 plans) ✓
 Phase 2 [██████████] 100% (1/1 plans) ✓
-Phase 3 [          ] 0%
-Phase 4 [          ] 0%
+Phase 3 [          ] 0%   ← M-LOOP Integration & Example
 ────────────────────────
-Overall [████      ] ~50%
+Overall [██████    ] ~67%
 ```
 
 ---
@@ -50,7 +49,7 @@ Overall [████      ] ~50%
 
 | Metric | Value |
 |--------|-------|
-| Phases total | 4 |
+| Phases total | 3 |
 | Phases complete | 2 |
 | Plans written | 3 |
 | Plans complete | 3 |
@@ -68,10 +67,9 @@ Overall [████      ] ~50%
 
 | Decision | Rationale |
 |----------|-----------|
-| 4 phases (coarse granularity) | Phase 4+5 merged — decorator is thin glue over optimizer |
+| 3 phases total (revised) | Phase 3+4 collapsed — M-LOOP handles the surrogate; wiring it is one phase, not two |
 | Packaging first | PyPI Trusted Publishing mistakes are irreversible; fix once at phase 1 |
-| Neural net in isolation (Phase 3) | Most complex component; test with synthetic objectives before wiring into optimizer |
-| numpy-only MLP, no ML runtime deps | Non-negotiable — adoption collapses with a 2GB transitive dep |
+| M-LOOP as backend, not from-scratch MLP | mloopforml is a decorator wrapper around M-LOOP, not a reimplementation of it |
 | `direction=` on decorator | Negating cost internally; users never flip their own score |
 | hatchling build backend | Modern, actively maintained, native src-layout support |
 | importlib.metadata for version | PEP 566 compliant, single source of truth from pyproject.toml |
@@ -85,16 +83,16 @@ Overall [████      ] ~50%
 
 ### Critical Pitfalls (from research)
 
-1. **Surrogate cold start** — surrogate must not activate until bootstrap phase complete (`max(10, 2*n_params)` random trials first)
-2. **Missing normalization** — inputs/outputs must be StandardScaler-normalized internally; unnormalized large-magnitude inputs cause NaN gradients
-3. **Trusted Publishing vs API token** — use OIDC from day one; never commit `PYPI_API_TOKEN`
-4. **`requires-python = ">=3.11"`** — not 3.9; numpy 2.x requires 3.11+
+1. **M-LOOP API surface** — need to read M-LOOP source to understand which controller class to use and how to feed it params/costs
+2. **Trusted Publishing vs API token** — use OIDC from day one; never commit `PYPI_API_TOKEN`
+3. **`requires-python = ">=3.11"`** — not 3.9; numpy 2.x requires 3.11+
+4. **bad=True convention** — M-LOOP expects `cost=float('inf'), bad=True` for failed trials; mloopforml translates exceptions/NaN to this internally
 
-### Open Questions (deferred to Phase 3)
+### Open Questions (for Phase 3 research)
 
-- MLP activation: ReLU vs GELU approximation
-- Gradient strategy for scipy: analytical backprop vs finite differences
-- Optimal `n_initial_random` default for typical 2–8 param, 20–100 iteration budgets
+- Which M-LOOP controller class to use (`MachineLearnerController` vs others)
+- How to feed params/costs to M-LOOP's interface trial-by-trial
+- Whether M-LOOP's interface is synchronous or requires event loop wiring
 
 ### Blockers
 
@@ -114,7 +112,7 @@ None.
 
 To resume: read `.planning/ROADMAP.md` for phase structure, `.planning/REQUIREMENTS.md` for requirement IDs, this file for current position and decisions made.
 
-**Phase 2 complete.** Next action: Plan Phase 3 — Neural Network Surrogate (`/gsd-plan-phase 03`)
+**Phase 2 complete.** Next action: Plan Phase 3 — M-LOOP Integration & Example (`/gsd-plan-phase 03`)
 
 **Last session:** 2026-03-07T19:08:44.553Z
 

@@ -10,7 +10,7 @@
 - [x] **PKG-01**: Package is installable via `pip install mloopforml` from PyPI
 - [x] **PKG-02**: Package publishes to PyPI automatically on version tag via GitHub Actions (Trusted Publishing / OIDC — no long-lived API tokens)
 - [x] **PKG-03**: Package ships both sdist and wheel so users on restricted systems don't need a compiler
-- [x] **PKG-04**: Runtime dependencies are numpy>=2.0 and scipy>=1.15 only — no ML framework (PyTorch, TensorFlow, scikit-learn) required at runtime
+- [x] **PKG-04**: Runtime dependencies are numpy>=2.0, scipy>=1.15, and M-LOOP>=3.0 only — no ML framework (PyTorch, TensorFlow, scikit-learn) required at runtime
 - [x] **PKG-05**: Package requires Python >=3.11 and declares this in pyproject.toml
 - [x] **PKG-06**: Version is single-sourced in pyproject.toml and accessible at runtime via `mloopforml.__version__`
 
@@ -27,12 +27,14 @@
 
 ### Optimizer
 
-- [ ] **OPT-01**: Optimizer runs a bootstrap phase of `max(10, 2 * n_params)` random trials before the neural net surrogate activates
-- [ ] **OPT-02**: After bootstrap, optimizer uses a numpy-only neural net surrogate (MLP) to propose the next candidate via scipy.optimize.minimize
-- [ ] **OPT-03**: All proposed parameter values are clipped to declared bounds (guard against floating-point boundary violations from scipy)
-- [ ] **OPT-04**: Surrogate uses multiple random restarts (>=5) in scipy minimize to avoid local minima traps
-- [ ] **OPT-05**: Surrogate input and output values are normalized internally (StandardScaler equivalent) — normalized values are never exposed externally
-- [ ] **OPT-06**: If the objective function raises an exception, the error is logged at WARNING with full traceback and the trial is skipped (optimizer continues)
+_Note: OPT-01 through OPT-06 are satisfied by M-LOOP internally. Phase 3 wires M-LOOP correctly — it does not re-implement these behaviors._
+
+- [ ] **OPT-01**: Bootstrap phase of `max(10, 2 * n_params)` random trials runs before the surrogate activates — provided by M-LOOP's `MachineLearnerController`
+- [ ] **OPT-02**: Neural net surrogate (MLP) proposes candidates via scipy — provided by M-LOOP; we call it, not build it
+- [ ] **OPT-03**: All proposed parameter values stay within declared bounds — M-LOOP clips; Phase 3 verifies via integration tests
+- [ ] **OPT-04**: Multiple random restarts in scipy minimize — M-LOOP handles internally; verified by using the library correctly
+- [ ] **OPT-05**: Input/output normalization is internal to M-LOOP — normalized values never appear in `OptimizeResult`
+- [ ] **OPT-06**: If the objective raises, log at WARNING with full traceback, mark trial bad (`bad=True` to M-LOOP), continue
 
 ### Results
 
@@ -105,17 +107,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | API-08 | Phase 2: Parameter Space & Results Layer | Complete |
 | RES-01 | Phase 2: Parameter Space & Results Layer | Complete |
 | RES-02 | Phase 2: Parameter Space & Results Layer | Complete |
-| OPT-01 | Phase 3: Neural Net Surrogate | Pending |
-| OPT-02 | Phase 3: Neural Net Surrogate | Pending |
-| OPT-03 | Phase 3: Neural Net Surrogate | Pending |
-| OPT-04 | Phase 3: Neural Net Surrogate | Pending |
-| OPT-05 | Phase 3: Neural Net Surrogate | Pending |
-| OPT-06 | Phase 3: Neural Net Surrogate | Pending |
-| API-06 | Phase 4: Optimizer Loop, Public API & Example | Pending |
-| OBS-01 | Phase 4: Optimizer Loop, Public API & Example | Pending |
-| OBS-02 | Phase 4: Optimizer Loop, Public API & Example | Pending |
-| EX-01 | Phase 4: Optimizer Loop, Public API & Example | Pending |
-| EX-02 | Phase 4: Optimizer Loop, Public API & Example | Pending |
+| OPT-01 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-02 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-03 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-04 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-05 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-06 | Phase 3: M-LOOP Integration & Example | Pending |
+| API-06 | Phase 3: M-LOOP Integration & Example | Pending |
+| OBS-01 | Phase 3: M-LOOP Integration & Example | Pending |
+| OBS-02 | Phase 3: M-LOOP Integration & Example | Pending |
+| EX-01 | Phase 3: M-LOOP Integration & Example | Pending |
+| EX-02 | Phase 3: M-LOOP Integration & Example | Pending |
 
 **Coverage:**
 - v1 requirements: 26 total

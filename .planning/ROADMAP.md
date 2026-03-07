@@ -10,8 +10,7 @@
 
 - [x] **Phase 1: Scaffold & Packaging Pipeline** - Repo structure, pyproject.toml, CI/CD publish to PyPI
 - [x] **Phase 2: Parameter Space & Results Layer** - Validated param bounds, `OptimizeResult` dataclass (completed 2026-03-07)
-- [ ] **Phase 3: Neural Net Surrogate** - numpy-only MLP with normalization, bootstrap threshold, scipy restarts
-- [ ] **Phase 4: Optimizer Loop, Public API & Example** - Full optimization loop, `@optimize` decorator, end-to-end example
+- [ ] **Phase 3: M-LOOP Integration & Example** - Wire optimize() to call M-LOOP, translate _mloop_config to M-LOOP API, collect results, add trial logging, ship example
 
 ---
 
@@ -60,38 +59,21 @@ Plans:
 
 ---
 
-### Phase 3: Neural Net Surrogate
+### Phase 3: M-LOOP Integration & Example
 
-**Goal:** The numpy MLP surrogate correctly models a cost landscape, normalizes inputs internally, and proposes useful candidates via scipy — validated in isolation against synthetic objectives before any optimizer integration.
+**Goal:** A researcher can `pip install mloopforml`, copy-paste the README example, and have a working hyperparameter optimization loop in under 5 minutes. M-LOOP handles the surrogate, bootstrap, scipy restarts, and normalization internally — this phase wires the decorator to call it correctly.
 
 **Depends on:** Phase 2
 
-**Requirements:** OPT-01, OPT-02, OPT-03, OPT-04, OPT-05, OPT-06
+**Requirements:** API-06, OPT-01, OPT-02, OPT-03, OPT-04, OPT-05, OPT-06, OBS-01, OBS-02, EX-01, EX-02
 
 **Success Criteria** (what must be TRUE):
-  1. The surrogate, given 15+ observations of a sphere function, proposes a next candidate closer to the optimum than random search would on average
-  2. All proposed parameter values are always within declared bounds (even when scipy minimization overshoots)
-  3. Internally normalized values are never observable in any public output — `best_params`, `all_params`, and log output always show original-scale values
-  4. If the bootstrap threshold (`max(10, 2 * n_params)`) has not been reached, only random proposals are issued — no surrogate is used
-  5. When the objective function raises an exception during a trial, the error is logged with full traceback at WARNING level and the run continues to the next trial
-
-**Plans:** TBD
-
----
-
-### Phase 4: Optimizer Loop, Public API & Example
-
-**Goal:** A researcher can `pip install mloopforml`, copy-paste the README example, run it in under 5 minutes, and get a meaningful result — with live trial logs and a final `OptimizeResult`.
-
-**Depends on:** Phase 3
-
-**Requirements:** API-06, OBS-01, OBS-02, EX-01, EX-02
-
-**Success Criteria** (what must be TRUE):
-  1. Calling a decorated function blocks until `max_iterations` trials complete, then returns an `OptimizeResult`
-  2. Each completed trial prints to stdout in the format `[Trial N/M] params={...} score=X.XXX (best: X.XXX)`, and bootstrap trials are labeled so users understand early randomness
-  3. Running `examples/sklearn_iris.py` (or equivalent) produces a visible best score and best params after the run completes
-  4. A user following only the README install-and-run example reaches a working optimization loop in under 5 minutes
+  1. Calling a decorated function blocks until `max_iterations` trials complete and returns an `OptimizeResult`
+  2. M-LOOP's `MachineLearnerController` is used as the backend — no hand-rolled surrogate
+  3. All proposed parameter values stay within declared bounds (M-LOOP clips; we verify in tests)
+  4. If the objective function raises an exception, the error is logged at WARNING and the trial is marked bad (M-LOOP's `bad=True` convention) — run continues
+  5. Each completed trial prints `[Trial N/M] params={...} score=X.XXX (best: X.XXX)` to stdout
+  6. Running `examples/quickstart.py` produces a visible best score and params after the run
 
 **Plans:** TBD
 
@@ -103,8 +85,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Scaffold & Packaging Pipeline | 2/2 | Complete | 2026-03-07 |
 | 2. Parameter Space & Results Layer | 0/1 | Complete    | 2026-03-07 |
-| 3. Neural Net Surrogate | 0/? | Not started | — |
-| 4. Optimizer Loop, Public API & Example | 0/? | Not started | — |
+| 3. M-LOOP Integration & Example | 0/? | Not started | — |
 
 ---
 
@@ -133,11 +114,11 @@ Plans:
 | OPT-04 | Phase 3 |
 | OPT-05 | Phase 3 |
 | OPT-06 | Phase 3 |
-| API-06 | Phase 4 |
-| OBS-01 | Phase 4 |
-| OBS-02 | Phase 4 |
-| EX-01 | Phase 4 |
-| EX-02 | Phase 4 |
+| API-06 | Phase 3 |
+| OBS-01 | Phase 3 |
+| OBS-02 | Phase 3 |
+| EX-01 | Phase 3 |
+| EX-02 | Phase 3 |
 
 **Total mapped:** 26/26 ✓
 
