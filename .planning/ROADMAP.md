@@ -53,7 +53,10 @@ Plans:
   3. Importing `mloopforml` does not trigger any optimization logic
   4. `OptimizeResult` exposes `best_params`, `best_score`, `all_params`, and `all_costs` with the correct types
 
-**Plans:** TBD
+**Plans:** 1 plan
+
+Plans:
+- [ ] 02-01-PLAN.md — OptimizeResult dataclass + optimize() decorator factory with validation + __init__ exports + full test suite (API-01, API-02, API-03, API-04, API-05, API-07, API-08, RES-01, RES-02)
 
 ---
 
