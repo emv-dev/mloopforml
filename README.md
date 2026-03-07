@@ -3,21 +3,22 @@
 Neural network surrogate hyperparameter optimization via a simple decorator.
 
 ```python
-# training.py
 import mloopforml as mloop
 
-@mloop.hp_optim(params={"lr": (0.001, 0.1)}, max_iterations=30, direction="maximize")
-def train(lr):
-    # your model training here
-    return accuracy
-```
+params = {
+    'lr': (1e-4, 1e-1),
+    'batch_size': (16, 256),
+    'dropout': (0.0, 0.5),
+}
 
-```python
-# main.py
-from training import train
+@mloop.optimize(params=params, steps=30, direction='maximize')
+def objective(params):
+    return train_model(**params)
 
-result = train()
-print(result.best_params, result.best_score)
+if __name__ == '__main__':
+    result = objective()
+    print(result.best_params)
+    print(result.best_score)
 ```
 
 ## Install
