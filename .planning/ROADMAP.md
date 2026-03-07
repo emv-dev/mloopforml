@@ -75,7 +75,12 @@ Plans:
   5. Each completed trial prints `[Trial N/M] params={...} score=X.XXX (best: X.XXX)` to stdout
   6. Running `examples/quickstart.py` produces a visible best score and params after the run
 
-**Plans:** TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Wave 0 scaffold: test_integration.py stubs, conftest.py, num_training_runs API extension, rich dependency (API-06, OPT-01–03, OPT-05–06, OBS-01–02, EX-01)
+- [ ] 03-02-PLAN.md — M-LOOP wiring: _MLOOPInterface, wrapper() implementation, _build_result() (API-06, OPT-01–06, OBS-01–02)
+- [ ] 03-03-PLAN.md — Example + README: finalize examples/quickstart.py, write README quickstart block (EX-01, EX-02)
 
 ---
 
