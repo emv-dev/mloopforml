@@ -1,0 +1,30 @@
+# .github/workflows/test.yml
+# Runs ruff lint + pytest on every push and pull request to main.
+# Python matrix: 3.11, 3.12, 3.13 (all actively supported; matches requires-python = ">=3.11")
+name: Test
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dev dependencies
+        run: pip install -e ".[dev]"
+      - name: Lint with ruff
+        run: ruff check .
+      - name: Run tests
+        run: pytest
