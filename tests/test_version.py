@@ -1,6 +1,7 @@
 """Smoke tests for package metadata (PKG-04, PKG-06)."""
 
 import importlib.metadata
+import subprocess
 import sys
 
 import mloopforml
@@ -19,8 +20,26 @@ def test_version_matches_metadata():
 
 
 def test_no_runtime_deps_beyond_numpy_scipy():
-    """Importing mloopforml must not pull in ML frameworks (PKG-04)."""
-    # mloopforml was already imported above; check sys.modules for unwanted deps
-    assert "torch" not in sys.modules
-    assert "tensorflow" not in sys.modules
-    assert "sklearn" not in sys.modules
+    """Importing mloopforml must not pull in heavy ML frameworks (PKG-04).
+
+    Tested in a subprocess to avoid contamination from other tests that
+    exercise the optimizer (which lazily imports M-LOOP/TensorFlow).
+    """
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import mloopforml, sys; "
+                "bad = [m for m in ['torch', 'tensorflow', 'sklearn'] if m in sys.modules]; "
+                "print('BAD:', bad) if bad else print('OK')"
+            ),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, f"Import check failed: {result.stderr}"
+    assert result.stdout.strip() == "OK", (
+        f"Importing mloopforml pulled in unwanted deps: {result.stdout.strip()}"
+    )

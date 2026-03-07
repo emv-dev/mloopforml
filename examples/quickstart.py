@@ -8,7 +8,15 @@ Demonstrates mloopforml's decorator API on a simple 2-parameter synthetic
 function. Replace the objective body with your own training loop.
 """
 
+import logging
+
 import mloopforml as mloop
+
+# Suppress M-LOOP's verbose logger (prevents M-LOOP_logs/ file creation)
+_mloop_log = logging.getLogger("mloop")
+_mloop_log.setLevel(logging.ERROR)
+if not _mloop_log.handlers:
+    _mloop_log.addHandler(logging.NullHandler())
 
 
 @mloop.optimize(

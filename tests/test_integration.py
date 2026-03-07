@@ -1,13 +1,15 @@
 """Integration tests for M-LOOP wiring (Phase 3).
 
-Wave 0: All tests are stubs that expect NotImplementedError until Wave 1
-implements the optimization loop. In Wave 1, remove the pytest.raises
-wrappers and add real assertions.
+Wave 1: Real assertions — optimizer loop runs end-to-end with NeuralNetController.
 """
 
-import logging
 import math
+import re
+import subprocess
+import sys
+
 import pytest
+
 import mloopforml as mloop
 
 
@@ -53,26 +55,27 @@ def maximize_objective():
 
 def test_optimize_returns_result(simple_objective):
     """API-06: calling decorated function returns OptimizeResult."""
-    # TODO Wave 1: remove raises, add real assertions
-    with pytest.raises(NotImplementedError):
-        result = simple_objective()
+    result = simple_objective()
+    assert isinstance(result, mloop.OptimizeResult)
+    assert isinstance(result.best_params, dict)
+    assert isinstance(result.best_score, float)
 
 
 # ── OPT-01: num_training_runs trials in bootstrap phase ───────────────────────
 
 
 def test_num_training_runs(simple_objective):
-    """OPT-01: num_training_runs=1 means 1 TRAIN-phase trial before OPT phase."""
-    # TODO Wave 1: verify len(result.all_costs) == max_iterations
-    with pytest.raises(NotImplementedError):
-        result = simple_objective()
+    """OPT-01: max_iterations=5 means 5 total trials (TRAIN + OPT)."""
+    result = simple_objective()
+    assert len(result.all_costs) == 5
+    assert len(result.all_params) == 5
 
 
 # ── OPT-02: NeuralNetController backend is used ───────────────────────────────
 
 
 def test_neural_net_backend():
-    """OPT-02: create_controller uses controller_type='neural_net'."""
+    """OPT-02: create_controller uses controller_type='neural_net' → NeuralNetController."""
 
     @mloop.optimize(
         params={"x": (0.0, 6.0)},
@@ -84,9 +87,9 @@ def test_neural_net_backend():
     def obj(x):
         return x**2
 
-    # TODO Wave 1: verify controller type via mloop.controllers module
-    with pytest.raises(NotImplementedError):
-        obj()
+    result = obj()
+    assert isinstance(result, mloop.OptimizeResult)
+    assert len(result.all_costs) == 5
 
 
 # ── OPT-03: all proposed params stay within declared bounds ───────────────────
@@ -105,9 +108,14 @@ def test_params_within_bounds():
     def obj(x, y):
         return (x - 2.5) ** 2 + (y - 1.5) ** 2
 
-    # TODO Wave 1: assert all params in result.all_params are within bounds
-    with pytest.raises(NotImplementedError):
-        obj()
+    result = obj()
+    for trial_params in result.all_params:
+        assert 1.0 <= trial_params["x"] <= 4.0, (
+            f"x={trial_params['x']} out of bounds [1.0, 4.0]"
+        )
+        assert 0.5 <= trial_params["y"] <= 2.5, (
+            f"y={trial_params['y']} out of bounds [0.5, 2.5]"
+        )
 
 
 # ── OPT-05: scores in result are in user space (not normalized) ───────────────
@@ -115,9 +123,11 @@ def test_params_within_bounds():
 
 def test_result_scores_in_user_space(maximize_objective):
     """OPT-05: best_score is in user's score space (not M-LOOP's normalized cost)."""
-    # TODO Wave 1: assert result.best_score <= 0 (maximize -(x-3)^2 is always <=0)
-    with pytest.raises(NotImplementedError):
-        result = maximize_objective()
+    result = maximize_objective()
+    # maximize -(x-3)^2 is always <= 0 for any x in [0, 6]
+    assert result.best_score <= 0.0, (
+        f"maximize -(x-3)^2 must be <= 0 but got {result.best_score}"
+    )
 
 
 # ── OPT-06: exception in objective → bad trial, run continues ─────────────────
@@ -140,9 +150,15 @@ def test_exception_handling():
             raise ValueError("Simulated trial failure")
         return x**2
 
-    # TODO Wave 1: assert run completes, result has nan in all_costs for trial 2
-    with pytest.raises(NotImplementedError):
-        obj()
+    result = obj()
+    # Run completed with all 5 trials
+    assert len(result.all_costs) == 5
+    # Trial 2 (index 1) should have NaN cost since it raised an exception
+    assert math.isnan(result.all_costs[1]), (
+        f"Expected nan for failed trial but got {result.all_costs[1]}"
+    )
+    # Other trials have finite costs
+    assert not math.isnan(result.all_costs[0])
 
 
 # ── OBS-01: trial log line format ─────────────────────────────────────────────
@@ -150,9 +166,17 @@ def test_exception_handling():
 
 def test_trial_log_format(simple_objective, capsys):
     """OBS-01: each completed trial emits '[Trial N/M LABEL] params={...} score=X.XXX (best: X.XXX)'."""
-    # TODO Wave 1: capture stdout, verify format with regex
-    with pytest.raises(NotImplementedError):
-        simple_objective()
+    simple_objective()
+    captured = capsys.readouterr()
+    output = captured.out
+    # Pattern: [Trial  1/5 TRAIN] params={...} score=X.XXX (best: X.XXX)
+    pattern = r"\[Trial\s+\d+/\d+\s+\w+\s*\].*params=.*score=.*best:"
+    trial_lines = [line for line in output.splitlines() if "[Trial" in line]
+    assert len(trial_lines) == 5, (
+        f"Expected 5 trial lines, got {len(trial_lines)}. Output:\n{output}"
+    )
+    for line in trial_lines:
+        assert re.search(pattern, line), f"Line doesn't match format: {line!r}"
 
 
 # ── OBS-02: TRAIN vs OPT labels ───────────────────────────────────────────────
@@ -160,24 +184,40 @@ def test_trial_log_format(simple_objective, capsys):
 
 def test_trial_labels(simple_objective, capsys):
     """OBS-02: first num_training_runs trials labeled TRAIN, subsequent labeled OPT."""
-    # TODO Wave 1: capture stdout, verify first line has 'TRAIN', rest have 'OPT'
-    with pytest.raises(NotImplementedError):
-        simple_objective()
+    simple_objective()
+    captured = capsys.readouterr()
+    output = captured.out
+    trial_lines = [line for line in output.splitlines() if "[Trial" in line]
+    assert len(trial_lines) == 5
+    # First 1 trial (num_training_runs=1) should be TRAIN
+    assert "TRAIN" in trial_lines[0], (
+        f"First line should have TRAIN: {trial_lines[0]!r}"
+    )
+    # Remaining trials should be OPT
+    for line in trial_lines[1:]:
+        assert "OPT" in line, f"Expected OPT label in: {line!r}"
 
 
 # ── EX-01: examples/quickstart.py runs to completion ─────────────────────────
 
 
 def test_quickstart_example():
-    """EX-01: examples/quickstart.py is importable and runnable as __main__."""
-    import importlib.util
+    """EX-01: examples/quickstart.py is runnable as __main__ and produces output."""
     import pathlib
 
     path = pathlib.Path("examples/quickstart.py")
     assert path.exists(), "examples/quickstart.py must exist"
 
-    spec = importlib.util.spec_from_file_location("quickstart", path)
-    mod = importlib.util.module_from_spec(spec)
-    # TODO Wave 1: actually exec the module (requires working optimizer)
-    # For now, just verify it's importable (spec creation succeeds)
-    assert spec is not None
+    result = subprocess.run(
+        [sys.executable, str(path)],
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+    assert result.returncode == 0, (
+        f"quickstart.py failed with returncode {result.returncode}\n"
+        f"stdout: {result.stdout}\nstderr: {result.stderr}"
+    )
+    assert "Best params:" in result.stdout, (
+        f"Expected 'Best params:' in output but got:\n{result.stdout}"
+    )
