@@ -25,7 +25,6 @@ import math
 from collections.abc import Callable
 from typing import Any
 
-
 # ─── Validation helpers ───────────────────────────────────────────────────────
 
 
@@ -97,6 +96,18 @@ def _validate_max_iterations(max_iterations: Any) -> None:
         )
 
 
+def _validate_num_training_runs(num_training_runs: Any) -> None:
+    """Validate num_training_runs is a positive integer (OPT-01)."""
+    if (
+        isinstance(num_training_runs, bool)
+        or not isinstance(num_training_runs, int)
+        or num_training_runs <= 0
+    ):
+        raise ValueError(
+            f"num_training_runs must be a positive integer, got {num_training_runs!r}."
+        )
+
+
 # ─── Public factory ───────────────────────────────────────────────────────────
 
 
@@ -105,6 +116,7 @@ def optimize(
     max_iterations: int = 50,
     direction: str = "minimize",
     seed: int | None = None,
+    num_training_runs: int = 1,
 ) -> Callable:
     """Decorator factory that declares a hyperparameter search over *params*.
 
@@ -122,6 +134,9 @@ def optimize(
         ``"minimize"`` / ``"min"`` or ``"maximize"`` / ``"max"``.
     seed:
         Integer random seed for reproducibility, or ``None`` for unseeded.
+    num_training_runs:
+        Number of initial training/bootstrap trials before the optimizer
+        takes over. Must be a positive integer. Default is 1.
 
     Returns
     -------
@@ -137,6 +152,7 @@ def optimize(
     _validate_direction(direction)
     _validate_seed(seed)
     _validate_max_iterations(max_iterations)
+    _validate_num_training_runs(num_training_runs)
 
     # ── Compute direction sign ────────────────────────────────────────────────
     direction_sign = -1 if direction in ("minimize", "min") else 1
@@ -155,6 +171,7 @@ def optimize(
             "direction": direction,
             "direction_sign": direction_sign,
             "seed": seed,
+            "num_training_runs": num_training_runs,
         }
         return wrapper
 

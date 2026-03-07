@@ -170,6 +170,7 @@ def test_mloop_config_keys_present():
         "direction",
         "direction_sign",
         "seed",
+        "num_training_runs",
     }
 
 
