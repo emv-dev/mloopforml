@@ -202,22 +202,24 @@ def test_trial_labels(simple_objective, capsys):
 
 
 def test_quickstart_example():
-    """EX-01: examples/quickstart.py is runnable as __main__ and produces output."""
+    """EX-01: examples/quickstart.py runs to completion without error."""
     import pathlib
 
-    path = pathlib.Path("examples/quickstart.py")
-    assert path.exists(), "examples/quickstart.py must exist"
+    quickstart_path = pathlib.Path("examples/quickstart.py")
+    assert quickstart_path.exists(), "examples/quickstart.py must exist"
 
     result = subprocess.run(
-        [sys.executable, str(path)],
+        [sys.executable, str(quickstart_path)],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=60,  # max_iterations=20 should complete in <30s
     )
+
     assert result.returncode == 0, (
-        f"quickstart.py failed with returncode {result.returncode}\n"
-        f"stdout: {result.stdout}\nstderr: {result.stderr}"
+        f"quickstart.py exited with code {result.returncode}\n"
+        f"stdout: {result.stdout}\n"
+        f"stderr: {result.stderr}"
     )
-    assert "Best params:" in result.stdout, (
-        f"Expected 'Best params:' in output but got:\n{result.stdout}"
-    )
+    assert "Optimization complete!" in result.stdout
+    assert "Best score:" in result.stdout
+    assert "Best params:" in result.stdout

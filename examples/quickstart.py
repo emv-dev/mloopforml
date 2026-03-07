@@ -1,11 +1,11 @@
-"""Quickstart: minimize a synthetic noisy function.
+"""Quickstart: minimize a synthetic noisy function with mloopforml.
 
 Usage
 -----
     python examples/quickstart.py
 
-Demonstrates mloopforml's decorator API on a simple 2-parameter synthetic
-function. Replace the objective body with your own training loop.
+This example shows the decorator pattern on a 2-parameter synthetic function.
+Replace the objective body with your own model training loop.
 """
 
 import logging
@@ -27,7 +27,7 @@ if not _mloop_log.handlers:
     seed=42,
 )
 def objective(x, y):
-    """Rosenbrock function (classic optimization test). Minimum at (1, 1) = 0."""
+    """Rosenbrock function — minimum is 0 at (x=1, y=1)."""
     import random
 
     noise = random.gauss(0, 0.01)
@@ -36,6 +36,10 @@ def objective(x, y):
 
 if __name__ == "__main__":
     result = objective()
-    print(f"\nBest params: {result.best_params}")
+
+    print(f"\n{'─' * 40}")
+    print("Optimization complete!")
     print(f"Best score:  {result.best_score:.4f}")
+    print(f"Best params: {result.best_params}")
     print(f"Trials run:  {len(result.all_costs)}")
+    print(f"{'─' * 40}")
