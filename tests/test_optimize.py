@@ -1,14 +1,14 @@
 """Tests for optimize() decorator factory (API-01 through API-08)."""
 
 import pytest
-import mloopforml as mloop
 
+import mloopforml as mloop
 
 # ─── Happy path ──────────────────────────────────────────────────────────────
 
 
 def test_decorate_function_no_error():
-    """@mloop.optimize with valid args decorates a function without error (API-01, API-02, API-03, API-04, API-05)."""
+    """Decorating a function with valid args raises no error (API-01–05)."""
 
     @mloop.optimize(
         params={"lr": (0.001, 0.1)},
@@ -23,7 +23,7 @@ def test_decorate_function_no_error():
 
 
 def test_import_module_no_error():
-    """import mloopforml as mloop does not raise; mloop.optimize is callable (API-07)."""
+    """import mloopforml as mloop does not raise; optimize is callable (API-07)."""
     assert callable(mloop.optimize)
 
 
@@ -74,13 +74,13 @@ def test_params_empty_dict_raises():
 
 
 def test_params_non_numeric_bounds_raises():
-    """params with string bounds raises ValueError with 'numeric' in message (API-08)."""
+    """String bounds raise ValueError with 'numeric' in message (API-08)."""
     with pytest.raises(ValueError, match="numeric"):
         mloop.optimize(params={"lr": ("fast", "slow")})
 
 
 def test_params_not_tuple_raises():
-    """params with scalar value (not tuple) raises ValueError with '(min, max) tuple' in message (API-08)."""
+    """Scalar bound raises ValueError matching '(min, max) tuple' (API-08)."""
     with pytest.raises(ValueError, match=r"\(min, max\) tuple"):
         mloop.optimize(params={"lr": 0.01})
 
@@ -98,7 +98,7 @@ def test_params_infinite_bound_raises():
 
 
 def test_params_validation_at_decoration_time():
-    """Validation fires at factory-call time, before any function is decorated (API-07, API-08)."""
+    """Validation fires before any function is decorated (API-07, API-08)."""
     with pytest.raises(ValueError):
         mloop.optimize(params={"lr": (0.1, 0.001)})  # error before decorator is applied
 
@@ -204,7 +204,7 @@ def test_mloop_config_direction_sign_minimize():
 
 
 def test_mloop_config_params_is_deep_copy():
-    """Mutating original params dict after decoration does not affect _mloop_config (API-08)."""
+    """Mutating original params post-decoration leaves _mloop_config intact (API-08)."""
     original = {"lr": (0.001, 0.1)}
 
     @mloop.optimize(params=original)

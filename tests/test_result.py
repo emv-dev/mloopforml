@@ -6,7 +6,6 @@ import pytest
 
 from mloopforml import OptimizeResult
 
-
 # ─── Happy path ──────────────────────────────────────────────────────────────
 
 

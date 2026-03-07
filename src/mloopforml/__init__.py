@@ -8,4 +8,7 @@ except PackageNotFoundError:
     # Package not installed (running from source without pip install -e .)
     __version__ = "unknown"
 
-__all__ = ["__version__"]
+from .optimize import optimize
+from .result import OptimizeResult
+
+__all__ = ["__version__", "optimize", "OptimizeResult"]
