@@ -31,7 +31,11 @@
   3. `import mloopforml; mloopforml.__version__` returns a version string matching the tag
   4. The installed package pulls in only `numpy` and `scipy` as runtime dependencies — no PyTorch, TensorFlow, or scikit-learn
 
-**Plans:** TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Repo scaffold: pyproject.toml, src layout, version tests, build artifacts (PKG-01, PKG-03, PKG-04, PKG-05, PKG-06)
+- [ ] 01-02-PLAN.md — GitHub Actions CI/CD: test matrix + OIDC Trusted Publishing to TestPyPI and PyPI (PKG-02, PKG-03)
 
 ---
 
@@ -94,7 +98,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold & Packaging Pipeline | 0/? | Not started | — |
+| 1. Scaffold & Packaging Pipeline | 0/2 | Not started | — |
 | 2. Parameter Space & Results Layer | 0/? | Not started | — |
 | 3. Neural Net Surrogate | 0/? | Not started | — |
 | 4. Optimizer Loop, Public API & Example | 0/? | Not started | — |
