@@ -3,12 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-07T16:01:03.967Z"
+last_updated: "2026-03-07T19:08:44.557Z"
 progress:
   total_phases: 4
-  completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  completed_phases: 2
+  total_plans: 3
+  completed_plans: 3
+  percent: 100
 ---
 
 # State: mloopforml
@@ -21,7 +22,7 @@ progress:
 
 **Core value:** A researcher can `pip install mloopforml`, write a decorator with parameter ranges, and have a working hyperparameter optimization loop running in under 5 minutes — without learning a framework.
 
-**Current focus:** Phase 1 — Scaffold & Packaging Pipeline
+**Current focus:** Phase 2 — Parameter Space & Results Layer
 
 ---
 
@@ -29,19 +30,19 @@ progress:
 
 | Field | Value |
 |-------|-------|
-| Phase | 1 — Scaffold & Packaging Pipeline |
-| Plan | 02 — GitHub Actions CI/CD (complete) |
-| Status | Phase 1 complete (2/2 plans done) |
-| Phase goal | A properly structured, publishable Python package exists on PyPI before any library code is written |
+| Phase | 2 — Parameter Space & Results Layer |
+| Plan | 01 — API Contract & OptimizeResult (complete) |
+| Status | Phase 2 complete (1/1 plans done) |
+| Phase goal | Public API contract locked: optimize() decorator factory + OptimizeResult dataclass |
 
 **Progress:**
 ```
 Phase 1 [██████████] 100% (2/2 plans) ✓
-Phase 2 [          ] 0%
+Phase 2 [██████████] 100% (1/1 plans) ✓
 Phase 3 [          ] 0%
 Phase 4 [          ] 0%
 ────────────────────────
-Overall [██        ] ~25%
+Overall [████      ] ~50%
 ```
 
 ---
@@ -51,17 +52,16 @@ Overall [██        ] ~25%
 | Metric | Value |
 |--------|-------|
 | Phases total | 4 |
-| Phases complete | 1 |
-| Plans written | 2 |
-| Plans complete | 2 |
+| Phases complete | 2 |
+| Plans written | 3 |
+| Plans complete | 3 |
 | Requirements mapped | 26/26 |
-| Requirements done | 7/26 |
+| Requirements done | 16/26 |
 
 | Phase / Plan | Duration | Tasks | Files |
 |---|---|---|---|
 | Phase 01-scaffold-packaging-pipeline P02 | 30 min | 2 tasks | 2 files |
-
----
+| Phase 02-parameter-space-results-layer P01 | 8 min | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -80,6 +80,9 @@ Overall [██        ] ~25%
 | OIDC Trusted Publishing only (01-02) | No PYPI_API_TOKEN ever created; ephemeral OIDC tokens scoped per workflow run are stronger than long-lived secrets |
 | Separate test.yml + publish-to-pypi.yml (01-02) | Clear CI/CD separation — test always runs, publish triggers conditionally |
 | TestPyPI on every push to main (01-02) | Continuous pipeline validation; catches OIDC config issues before tag releases |
+| Decoration-time validation (02-01) | All _validate_*() calls run inside optimize() body before def decorator — not in wrapper() |
+| pythonpath=["src"] in pytest (02-01) | editable install blocked by M-LOOP dep; pytest pythonpath config achieves equivalent dev testing |
+| wrapper raises NotImplementedError (02-01) | Communicates Phase 4 stub clearly; silent pass would be confusing |
 
 ### Critical Pitfalls (from research)
 
@@ -103,6 +106,8 @@ None.
 - [x] Start Phase 1: create repo structure, `pyproject.toml`, GitHub Actions workflows (01-01 DONE)
 - [x] Plan 02: GitHub Actions CI/CD pipeline — CI green on 3.11/3.12/3.13 ✓
 - [ ] **Pending manual step:** Register PyPI/TestPyPI Trusted Publishers at pypi.org and test.pypi.org (deferred — device auth issue during session)
+- [x] Phase 2 Plan 01: API Contract & OptimizeResult — DONE (optimize(), OptimizeResult, 29 tests)
+- [ ] **Deferred:** Fix `pip install -e .` failure caused by M-LOOP>=3.0 dep resolution before CI runs
 
 ---
 
@@ -110,9 +115,9 @@ None.
 
 To resume: read `.planning/ROADMAP.md` for phase structure, `.planning/REQUIREMENTS.md` for requirement IDs, this file for current position and decisions made.
 
-**Phase 1 complete.** Next action: Plan Phase 2 — Core Optimizer implementation (`/gsd-plan-phase 02`)
+**Phase 2 complete.** Next action: Plan Phase 3 — Neural Network Surrogate (`/gsd-plan-phase 03`)
 
-**Last session:** 2026-03-07T16:01:03.961Z
+**Last session:** 2026-03-07T19:08:44.553Z
 
 ---
 *State initialized: 2026-03-06 during roadmap creation*

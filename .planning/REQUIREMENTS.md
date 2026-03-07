@@ -16,14 +16,14 @@
 
 ### API
 
-- [ ] **API-01**: User can decorate a wrapper function with `@mloop.optimize(params={"lr": (0.001, 0.1)})` to define an optimization target
-- [ ] **API-02**: User can specify continuous hyperparameter ranges as `(min, max)` float tuples
-- [ ] **API-03**: User can set `max_iterations` on the decorator to control total trial count
-- [ ] **API-04**: User can set `direction="minimize"` or `direction="maximize"` to control optimization direction
-- [ ] **API-05**: User can set `seed` for reproducible runs
+- [x] **API-01**: User can decorate a wrapper function with `@mloop.optimize(params={"lr": (0.001, 0.1)})` to define an optimization target
+- [x] **API-02**: User can specify continuous hyperparameter ranges as `(min, max)` float tuples
+- [x] **API-03**: User can set `max_iterations` on the decorator to control total trial count
+- [x] **API-04**: User can set `direction="minimize"` or `direction="maximize"` to control optimization direction
+- [x] **API-05**: User can set `seed` for reproducible runs
 - [ ] **API-06**: Calling the decorated function triggers the optimization loop and blocks until complete
-- [ ] **API-07**: Importing the module does not trigger any optimization logic
-- [ ] **API-08**: Invalid parameter bounds (min >= max, non-numeric) raise a clear `ValueError` at decoration time, not at iteration time
+- [x] **API-07**: Importing the module does not trigger any optimization logic
+- [x] **API-08**: Invalid parameter bounds (min >= max, non-numeric) raise a clear `ValueError` at decoration time, not at iteration time
 
 ### Optimizer
 
@@ -36,8 +36,8 @@
 
 ### Results
 
-- [ ] **RES-01**: Decorated function returns an `OptimizeResult` object with `best_params` (dict) and `best_score` (float)
-- [ ] **RES-02**: `OptimizeResult` also exposes `all_params` (list of dicts) and `all_costs` (list of floats) for full history access
+- [x] **RES-01**: Decorated function returns an `OptimizeResult` object with `best_params` (dict) and `best_score` (float)
+- [x] **RES-02**: `OptimizeResult` also exposes `all_params` (list of dicts) and `all_costs` (list of floats) for full history access
 
 ### Observability
 
@@ -96,15 +96,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PKG-04 | Phase 1: Scaffold & Packaging Pipeline | Complete |
 | PKG-05 | Phase 1: Scaffold & Packaging Pipeline | Complete |
 | PKG-06 | Phase 1: Scaffold & Packaging Pipeline | Complete |
-| API-01 | Phase 2: Parameter Space & Results Layer | Pending |
-| API-02 | Phase 2: Parameter Space & Results Layer | Pending |
-| API-03 | Phase 2: Parameter Space & Results Layer | Pending |
-| API-04 | Phase 2: Parameter Space & Results Layer | Pending |
-| API-05 | Phase 2: Parameter Space & Results Layer | Pending |
-| API-07 | Phase 2: Parameter Space & Results Layer | Pending |
-| API-08 | Phase 2: Parameter Space & Results Layer | Pending |
-| RES-01 | Phase 2: Parameter Space & Results Layer | Pending |
-| RES-02 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-01 | Phase 2: Parameter Space & Results Layer | Complete |
+| API-02 | Phase 2: Parameter Space & Results Layer | Complete |
+| API-03 | Phase 2: Parameter Space & Results Layer | Complete |
+| API-04 | Phase 2: Parameter Space & Results Layer | Complete |
+| API-05 | Phase 2: Parameter Space & Results Layer | Complete |
+| API-07 | Phase 2: Parameter Space & Results Layer | Complete |
+| API-08 | Phase 2: Parameter Space & Results Layer | Complete |
+| RES-01 | Phase 2: Parameter Space & Results Layer | Complete |
+| RES-02 | Phase 2: Parameter Space & Results Layer | Complete |
 | OPT-01 | Phase 3: Neural Net Surrogate | Pending |
 | OPT-02 | Phase 3: Neural Net Surrogate | Pending |
 | OPT-03 | Phase 3: Neural Net Surrogate | Pending |
