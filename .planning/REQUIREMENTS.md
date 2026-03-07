@@ -49,7 +49,7 @@ _Note: OPT-01 through OPT-06 are satisfied by M-LOOP internally. Phase 3 wires M
 ### Example
 
 - [x] **EX-01**: Repository includes a working example (`examples/sklearn_iris.py` or similar) demonstrating the decorator pattern on a real ML use case
-- [ ] **EX-02**: README includes a minimal install-and-run example a user can copy-paste and execute in under 5 minutes
+- [x] **EX-02**: README includes a minimal install-and-run example a user can copy-paste and execute in under 5 minutes
 
 ## v2 Requirements
 
@@ -117,7 +117,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OBS-01 | Phase 3: M-LOOP Integration & Example | Complete |
 | OBS-02 | Phase 3: M-LOOP Integration & Example | Complete |
 | EX-01 | Phase 3: M-LOOP Integration & Example | Complete |
-| EX-02 | Phase 3: M-LOOP Integration & Example | Pending |
+| EX-02 | Phase 3: M-LOOP Integration & Example | Complete |
 
 **Coverage:**
 - v1 requirements: 26 total
