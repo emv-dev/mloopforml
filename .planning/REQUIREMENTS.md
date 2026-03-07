@@ -90,37 +90,37 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PKG-01 | — | Pending |
-| PKG-02 | — | Pending |
-| PKG-03 | — | Pending |
-| PKG-04 | — | Pending |
-| PKG-05 | — | Pending |
-| PKG-06 | — | Pending |
-| API-01 | — | Pending |
-| API-02 | — | Pending |
-| API-03 | — | Pending |
-| API-04 | — | Pending |
-| API-05 | — | Pending |
-| API-06 | — | Pending |
-| API-07 | — | Pending |
-| API-08 | — | Pending |
-| OPT-01 | — | Pending |
-| OPT-02 | — | Pending |
-| OPT-03 | — | Pending |
-| OPT-04 | — | Pending |
-| OPT-05 | — | Pending |
-| OPT-06 | — | Pending |
-| RES-01 | — | Pending |
-| RES-02 | — | Pending |
-| OBS-01 | — | Pending |
-| OBS-02 | — | Pending |
-| EX-01 | — | Pending |
-| EX-02 | — | Pending |
+| PKG-01 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| PKG-02 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| PKG-03 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| PKG-04 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| PKG-05 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| PKG-06 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| API-01 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-02 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-03 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-04 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-05 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-07 | Phase 2: Parameter Space & Results Layer | Pending |
+| API-08 | Phase 2: Parameter Space & Results Layer | Pending |
+| RES-01 | Phase 2: Parameter Space & Results Layer | Pending |
+| RES-02 | Phase 2: Parameter Space & Results Layer | Pending |
+| OPT-01 | Phase 3: Neural Net Surrogate | Pending |
+| OPT-02 | Phase 3: Neural Net Surrogate | Pending |
+| OPT-03 | Phase 3: Neural Net Surrogate | Pending |
+| OPT-04 | Phase 3: Neural Net Surrogate | Pending |
+| OPT-05 | Phase 3: Neural Net Surrogate | Pending |
+| OPT-06 | Phase 3: Neural Net Surrogate | Pending |
+| API-06 | Phase 4: Optimizer Loop, Public API & Example | Pending |
+| OBS-01 | Phase 4: Optimizer Loop, Public API & Example | Pending |
+| OBS-02 | Phase 4: Optimizer Loop, Public API & Example | Pending |
+| EX-01 | Phase 4: Optimizer Loop, Public API & Example | Pending |
+| EX-02 | Phase 4: Optimizer Loop, Public API & Example | Pending |
 
 **Coverage:**
 - v1 requirements: 26 total
-- Mapped to phases: 0
-- Unmapped: 26 ⚠️
+- Mapped to phases: 26
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-06*
