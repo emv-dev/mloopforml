@@ -8,7 +8,7 @@
 ### Packaging
 
 - [x] **PKG-01**: Package is installable via `pip install mloopforml` from PyPI
-- [ ] **PKG-02**: Package publishes to PyPI automatically on version tag via GitHub Actions (Trusted Publishing / OIDC — no long-lived API tokens)
+- [x] **PKG-02**: Package publishes to PyPI automatically on version tag via GitHub Actions (Trusted Publishing / OIDC — no long-lived API tokens)
 - [x] **PKG-03**: Package ships both sdist and wheel so users on restricted systems don't need a compiler
 - [x] **PKG-04**: Runtime dependencies are numpy>=2.0 and scipy>=1.15 only — no ML framework (PyTorch, TensorFlow, scikit-learn) required at runtime
 - [x] **PKG-05**: Package requires Python >=3.11 and declares this in pyproject.toml
@@ -91,7 +91,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | PKG-01 | Phase 1: Scaffold & Packaging Pipeline | Complete |
-| PKG-02 | Phase 1: Scaffold & Packaging Pipeline | Pending |
+| PKG-02 | Phase 1: Scaffold & Packaging Pipeline | Complete |
 | PKG-03 | Phase 1: Scaffold & Packaging Pipeline | Complete |
 | PKG-04 | Phase 1: Scaffold & Packaging Pipeline | Complete |
 | PKG-05 | Phase 1: Scaffold & Packaging Pipeline | Complete |

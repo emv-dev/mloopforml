@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-07T13:21:43.657Z"
+last_updated: "2026-03-07T13:55:04.836Z"
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
-  percent: 50
+  completed_plans: 2
+  percent: 100
 ---
 
 # State: mloopforml
@@ -31,18 +31,18 @@ progress:
 | Field | Value |
 |-------|-------|
 | Phase | 1 — Scaffold & Packaging Pipeline |
-| Plan | 01 — Package Scaffold (complete) |
-| Status | Plan 01/02 complete |
+| Plan | 02 — GitHub Actions CI/CD (complete) |
+| Status | Phase 1 complete (2/2 plans done) |
 | Phase goal | A properly structured, publishable Python package exists on PyPI before any library code is written |
 
 **Progress:**
 ```
-Phase 1 [█████     ] 50% (1/2 plans)
+Phase 1 [██████████] 100% (2/2 plans) ✓
 Phase 2 [          ] 0%
 Phase 3 [          ] 0%
 Phase 4 [          ] 0%
 ────────────────────────
-Overall [█         ] ~12%
+Overall [██        ] ~25%
 ```
 
 ---
@@ -52,11 +52,15 @@ Overall [█         ] ~12%
 | Metric | Value |
 |--------|-------|
 | Phases total | 4 |
-| Phases complete | 0 |
+| Phases complete | 1 |
 | Plans written | 2 |
-| Plans complete | 1 |
+| Plans complete | 2 |
 | Requirements mapped | 26/26 |
-| Requirements done | 5/26 |
+| Requirements done | 7/26 |
+
+| Phase / Plan | Duration | Tasks | Files |
+|---|---|---|---|
+| Phase 01-scaffold-packaging-pipeline P02 | 30 min | 2 tasks | 2 files |
 
 ---
 
@@ -74,6 +78,9 @@ Overall [█         ] ~12%
 | hatchling build backend | Modern, actively maintained, native src-layout support |
 | importlib.metadata for version | PEP 566 compliant, single source of truth from pyproject.toml |
 | requires-python = ">=3.11" | numpy 2.x minimum requirement enforced |
+| OIDC Trusted Publishing only (01-02) | No PYPI_API_TOKEN ever created; ephemeral OIDC tokens scoped per workflow run are stronger than long-lived secrets |
+| Separate test.yml + publish-to-pypi.yml (01-02) | Clear CI/CD separation — test always runs, publish triggers conditionally |
+| TestPyPI on every push to main (01-02) | Continuous pipeline validation; catches OIDC config issues before tag releases |
 
 ### Critical Pitfalls (from research)
 
@@ -95,7 +102,8 @@ None.
 ### TODOs
 
 - [x] Start Phase 1: create repo structure, `pyproject.toml`, GitHub Actions workflows (01-01 DONE)
-- [ ] Plan 02: GitHub Actions CI/CD pipeline setup
+- [x] Plan 02: GitHub Actions CI/CD pipeline — CI green on 3.11/3.12/3.13 ✓
+- [ ] **Pending manual step:** Register PyPI/TestPyPI Trusted Publishers at pypi.org and test.pypi.org (deferred — device auth issue during session)
 
 ---
 
@@ -103,9 +111,9 @@ None.
 
 To resume: read `.planning/ROADMAP.md` for phase structure, `.planning/REQUIREMENTS.md` for requirement IDs, this file for current position and decisions made.
 
-Next action: Execute Plan 02 (01-02-PLAN.md) — GitHub Actions CI/CD pipeline
+**Phase 1 complete.** Next action: Plan Phase 2 — Core Optimizer implementation (`/gsd-plan-phase 02`)
 
-**Last session:** Completed 01-01-PLAN.md (package scaffold)
+**Last session:** 2026-03-07T13:55:04.833Z
 
 ---
 *State initialized: 2026-03-06 during roadmap creation*
