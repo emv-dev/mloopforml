@@ -21,7 +21,7 @@
 - [x] **API-03**: User can set `max_iterations` on the decorator to control total trial count
 - [x] **API-04**: User can set `direction="minimize"` or `direction="maximize"` to control optimization direction
 - [x] **API-05**: User can set `seed` for reproducible runs
-- [ ] **API-06**: Calling the decorated function triggers the optimization loop and blocks until complete
+- [x] **API-06**: Calling the decorated function triggers the optimization loop and blocks until complete
 - [x] **API-07**: Importing the module does not trigger any optimization logic
 - [x] **API-08**: Invalid parameter bounds (min >= max, non-numeric) raise a clear `ValueError` at decoration time, not at iteration time
 
@@ -29,12 +29,12 @@
 
 _Note: OPT-01 through OPT-06 are satisfied by M-LOOP internally. Phase 3 wires M-LOOP correctly — it does not re-implement these behaviors._
 
-- [ ] **OPT-01**: Bootstrap phase of `max(10, 2 * n_params)` random trials runs before the surrogate activates — provided by M-LOOP's `MachineLearnerController`
-- [ ] **OPT-02**: Neural net surrogate (MLP) proposes candidates via scipy — provided by M-LOOP; we call it, not build it
-- [ ] **OPT-03**: All proposed parameter values stay within declared bounds — M-LOOP clips; Phase 3 verifies via integration tests
+- [x] **OPT-01**: Bootstrap phase of `max(10, 2 * n_params)` random trials runs before the surrogate activates — provided by M-LOOP's `MachineLearnerController`
+- [x] **OPT-02**: Neural net surrogate (MLP) proposes candidates via scipy — provided by M-LOOP; we call it, not build it
+- [x] **OPT-03**: All proposed parameter values stay within declared bounds — M-LOOP clips; Phase 3 verifies via integration tests
 - [ ] **OPT-04**: Multiple random restarts in scipy minimize — M-LOOP handles internally; verified by using the library correctly
-- [ ] **OPT-05**: Input/output normalization is internal to M-LOOP — normalized values never appear in `OptimizeResult`
-- [ ] **OPT-06**: If the objective raises, log at WARNING with full traceback, mark trial bad (`bad=True` to M-LOOP), continue
+- [x] **OPT-05**: Input/output normalization is internal to M-LOOP — normalized values never appear in `OptimizeResult`
+- [x] **OPT-06**: If the objective raises, log at WARNING with full traceback, mark trial bad (`bad=True` to M-LOOP), continue
 
 ### Results
 
@@ -43,12 +43,12 @@ _Note: OPT-01 through OPT-06 are satisfied by M-LOOP internally. Phase 3 wires M
 
 ### Observability
 
-- [ ] **OBS-01**: Each completed trial is logged to stdout in format: `[Trial N/M] params={...} score=X.XXX (best: X.XXX)`
-- [ ] **OBS-02**: Bootstrap phase is clearly identified in logs so users understand why early trials appear random
+- [x] **OBS-01**: Each completed trial is logged to stdout in format: `[Trial N/M] params={...} score=X.XXX (best: X.XXX)`
+- [x] **OBS-02**: Bootstrap phase is clearly identified in logs so users understand why early trials appear random
 
 ### Example
 
-- [ ] **EX-01**: Repository includes a working example (`examples/sklearn_iris.py` or similar) demonstrating the decorator pattern on a real ML use case
+- [x] **EX-01**: Repository includes a working example (`examples/sklearn_iris.py` or similar) demonstrating the decorator pattern on a real ML use case
 - [ ] **EX-02**: README includes a minimal install-and-run example a user can copy-paste and execute in under 5 minutes
 
 ## v2 Requirements
@@ -107,16 +107,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | API-08 | Phase 2: Parameter Space & Results Layer | Complete |
 | RES-01 | Phase 2: Parameter Space & Results Layer | Complete |
 | RES-02 | Phase 2: Parameter Space & Results Layer | Complete |
-| OPT-01 | Phase 3: M-LOOP Integration & Example | Pending |
-| OPT-02 | Phase 3: M-LOOP Integration & Example | Pending |
-| OPT-03 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-01 | Phase 3: M-LOOP Integration & Example | Complete |
+| OPT-02 | Phase 3: M-LOOP Integration & Example | Complete |
+| OPT-03 | Phase 3: M-LOOP Integration & Example | Complete |
 | OPT-04 | Phase 3: M-LOOP Integration & Example | Pending |
-| OPT-05 | Phase 3: M-LOOP Integration & Example | Pending |
-| OPT-06 | Phase 3: M-LOOP Integration & Example | Pending |
-| API-06 | Phase 3: M-LOOP Integration & Example | Pending |
-| OBS-01 | Phase 3: M-LOOP Integration & Example | Pending |
-| OBS-02 | Phase 3: M-LOOP Integration & Example | Pending |
-| EX-01 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-05 | Phase 3: M-LOOP Integration & Example | Complete |
+| OPT-06 | Phase 3: M-LOOP Integration & Example | Complete |
+| API-06 | Phase 3: M-LOOP Integration & Example | Complete |
+| OBS-01 | Phase 3: M-LOOP Integration & Example | Complete |
+| OBS-02 | Phase 3: M-LOOP Integration & Example | Complete |
+| EX-01 | Phase 3: M-LOOP Integration & Example | Complete |
 | EX-02 | Phase 3: M-LOOP Integration & Example | Pending |
 
 **Coverage:**

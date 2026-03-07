@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-03-07T19:13:28.430Z"
+status: in-progress
+last_updated: "2026-03-07T20:30:50Z"
 progress:
-  total_phases: 4
+  total_phases: 3
   completed_phases: 2
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 6
+  completed_plans: 4
 ---
 
 # State: mloopforml
 
-**Last updated:** 2026-03-07
+**Last updated:** 2026-03-07 (03-01 complete)
 
 ---
 
@@ -29,18 +29,18 @@ progress:
 
 | Field | Value |
 |-------|-------|
-| Phase | 2 — Parameter Space & Results Layer |
-| Plan | 01 — API Contract & OptimizeResult (complete) |
-| Status | Phase 2 complete (1/1 plans done) |
-| Phase goal | Public API contract locked: optimize() decorator factory + OptimizeResult dataclass |
+| Phase | 3 — M-LOOP Integration & Example |
+| Plan | 01 — Wave 0 Test Scaffold (complete) |
+| Status | Phase 3 in progress (1/3 plans done) |
+| Phase goal | Wire M-LOOP optimization loop, add observability, publish examples |
 
 **Progress:**
 ```
 Phase 1 [██████████] 100% (2/2 plans) ✓
 Phase 2 [██████████] 100% (1/1 plans) ✓
-Phase 3 [          ] 0%   ← M-LOOP Integration & Example
+Phase 3 [███       ] 33%  (1/3 plans) ← M-LOOP Integration & Example
 ────────────────────────
-Overall [██████    ] ~67%
+Overall [████████  ] ~78%
 ```
 
 ---
@@ -51,15 +51,16 @@ Overall [██████    ] ~67%
 |--------|-------|
 | Phases total | 3 |
 | Phases complete | 2 |
-| Plans written | 3 |
-| Plans complete | 3 |
+| Plans written | 6 |
+| Plans complete | 4 |
 | Requirements mapped | 26/26 |
-| Requirements done | 16/26 |
+| Requirements done | 25/26 |
 
 | Phase / Plan | Duration | Tasks | Files |
 |---|---|---|---|
 | Phase 01-scaffold-packaging-pipeline P02 | 30 min | 2 tasks | 2 files |
 | Phase 02-parameter-space-results-layer P01 | 8 min | 3 tasks | 6 files |
+| Phase 03-m-loop-integration-example P01 | 3 min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,9 @@ Overall [██████    ] ~67%
 | Decoration-time validation (02-01) | All _validate_*() calls run inside optimize() body before def decorator — not in wrapper() |
 | pythonpath=["src"] in pytest (02-01) | editable install blocked by M-LOOP dep; pytest pythonpath config achieves equivalent dev testing |
 | wrapper raises NotImplementedError (02-01) | Communicates Phase 4 stub clearly; silent pass would be confusing |
+| Wave 0 stubs use pytest.raises(NotImplementedError) (03-01) | Tests PASS in RED phase; Wave 1 removes wrappers and adds real assertions |
+| num_training_runs=1 default (03-01) | Preserves backward compatibility with all existing tests |
+| isinstance(x, bool) checked before isinstance(x, int) (03-01) | bool is subclass of int; must check bool first to correctly reject True/False |
 
 ### Critical Pitfalls (from research)
 
@@ -112,9 +116,10 @@ None.
 
 To resume: read `.planning/ROADMAP.md` for phase structure, `.planning/REQUIREMENTS.md` for requirement IDs, this file for current position and decisions made.
 
-**Phase 2 complete.** Next action: Plan Phase 3 — M-LOOP Integration & Example (`/gsd-plan-phase 03`)
+**Phase 3 in progress (1/3 plans complete).** Next action: Execute 03-02-PLAN.md (Wave 1 — M-LOOP optimization loop)
 
-**Last session:** 2026-03-07T19:08:44.553Z
+**Last session:** 2026-03-07T20:30:50Z
+**Stopped at:** Completed 03-01-PLAN.md
 
 ---
 *State initialized: 2026-03-06 during roadmap creation*
