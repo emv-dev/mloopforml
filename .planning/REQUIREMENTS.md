@@ -32,7 +32,7 @@ _Note: OPT-01 through OPT-06 are satisfied by M-LOOP internally. Phase 3 wires M
 - [x] **OPT-01**: Bootstrap phase of `max(10, 2 * n_params)` random trials runs before the surrogate activates — provided by M-LOOP's `MachineLearnerController`
 - [x] **OPT-02**: Neural net surrogate (MLP) proposes candidates via scipy — provided by M-LOOP; we call it, not build it
 - [x] **OPT-03**: All proposed parameter values stay within declared bounds — M-LOOP clips; Phase 3 verifies via integration tests
-- [ ] **OPT-04**: Multiple random restarts in scipy minimize — M-LOOP handles internally; verified by using the library correctly
+- [x] **OPT-04**: Multiple random restarts in scipy minimize — M-LOOP handles internally; verified by using the library correctly
 - [x] **OPT-05**: Input/output normalization is internal to M-LOOP — normalized values never appear in `OptimizeResult`
 - [x] **OPT-06**: If the objective raises, log at WARNING with full traceback, mark trial bad (`bad=True` to M-LOOP), continue
 
@@ -110,7 +110,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OPT-01 | Phase 3: M-LOOP Integration & Example | Complete |
 | OPT-02 | Phase 3: M-LOOP Integration & Example | Complete |
 | OPT-03 | Phase 3: M-LOOP Integration & Example | Complete |
-| OPT-04 | Phase 3: M-LOOP Integration & Example | Pending |
+| OPT-04 | Phase 3: M-LOOP Integration & Example | Complete |
 | OPT-05 | Phase 3: M-LOOP Integration & Example | Complete |
 | OPT-06 | Phase 3: M-LOOP Integration & Example | Complete |
 | API-06 | Phase 3: M-LOOP Integration & Example | Complete |

@@ -3,17 +3,17 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in-progress
-last_updated: "2026-03-07T20:30:50Z"
+last_updated: "2026-03-07T20:59:30Z"
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # State: mloopforml
 
-**Last updated:** 2026-03-07 (03-01 complete)
+**Last updated:** 2026-03-07 (03-02 complete)
 
 ---
 
@@ -30,17 +30,17 @@ progress:
 | Field | Value |
 |-------|-------|
 | Phase | 3 — M-LOOP Integration & Example |
-| Plan | 01 — Wave 0 Test Scaffold (complete) |
-| Status | Phase 3 in progress (1/3 plans done) |
+| Plan | 02 — Core M-LOOP Integration (complete) |
+| Status | Phase 3 in progress (2/3 plans done) |
 | Phase goal | Wire M-LOOP optimization loop, add observability, publish examples |
 
 **Progress:**
 ```
 Phase 1 [██████████] 100% (2/2 plans) ✓
 Phase 2 [██████████] 100% (1/1 plans) ✓
-Phase 3 [███       ] 33%  (1/3 plans) ← M-LOOP Integration & Example
+Phase 3 [██████    ] 67%  (2/3 plans) ← M-LOOP Integration & Example
 ────────────────────────
-Overall [████████  ] ~78%
+Overall [█████████ ] ~89%
 ```
 
 ---
@@ -61,6 +61,7 @@ Overall [████████  ] ~78%
 | Phase 01-scaffold-packaging-pipeline P02 | 30 min | 2 tasks | 2 files |
 | Phase 02-parameter-space-results-layer P01 | 8 min | 3 tasks | 6 files |
 | Phase 03-m-loop-integration-example P01 | 3 min | 2 tasks | 6 files |
+| Phase 03-m-loop-integration-example P02 | 31 min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,10 @@ Overall [████████  ] ~78%
 | Wave 0 stubs use pytest.raises(NotImplementedError) (03-01) | Tests PASS in RED phase; Wave 1 removes wrappers and adds real assertions |
 | num_training_runs=1 default (03-01) | Preserves backward compatibility with all existing tests |
 | isinstance(x, bool) checked before isinstance(x, int) (03-01) | bool is subclass of int; must check bool first to correctly reject True/False |
+| Lazy M-LOOP/TF import via __new__ mixin (03-02) | Keeps import mloopforml lightweight — TF only imported when wrapper() is called |
+| controller_archive_filename=None not file_type=None (03-02) | M-LOOP 3.3.5 correct API for suppressing archive file creation |
+| NullHandler in conftest pre-empts M-LOOP _config_logger (03-02) | Prevents M-LOOP_logs/ file creation during tests |
+| subprocess-based PKG-04 check in test_version.py (03-02) | Isolates sys.modules check from TF contamination by integration tests |
 
 ### Critical Pitfalls (from research)
 
@@ -116,10 +121,10 @@ None.
 
 To resume: read `.planning/ROADMAP.md` for phase structure, `.planning/REQUIREMENTS.md` for requirement IDs, this file for current position and decisions made.
 
-**Phase 3 in progress (1/3 plans complete).** Next action: Execute 03-02-PLAN.md (Wave 1 — M-LOOP optimization loop)
+**Phase 3 in progress (2/3 plans complete).** Next action: Execute 03-03-PLAN.md (Wave 2 — README polish, example improvements)
 
-**Last session:** 2026-03-07T20:30:50Z
-**Stopped at:** Completed 03-01-PLAN.md
+**Last session:** 2026-03-07T20:58:55Z
+**Stopped at:** Completed 03-02-PLAN.md
 
 ---
 *State initialized: 2026-03-06 during roadmap creation*
