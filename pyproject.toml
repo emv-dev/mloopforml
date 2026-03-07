@@ -35,9 +35,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/OWNER/mloopforml"
-Repository = "https://github.com/OWNER/mloopforml"
-Issues = "https://github.com/OWNER/mloopforml/issues"
+Homepage = "https://github.com/emv-dev/mloopforml"
+Repository = "https://github.com/emv-dev/mloopforml"
+Issues = "https://github.com/emv-dev/mloopforml/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mloopforml"]
