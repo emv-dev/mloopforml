@@ -1,4 +1,4 @@
-"""Smoke tests for package metadata (PKG-04, PKG-06)."""
+"""Smoke tests for package metadata."""
 
 import importlib.metadata
 import subprocess
@@ -15,12 +15,12 @@ def test_version_is_string():
 
 
 def test_version_matches_metadata():
-    """__version__ must match importlib.metadata — no skew allowed (PKG-06)."""
+    """__version__ must match importlib.metadata — no skew allowed."""
     assert mloopforml.__version__ == importlib.metadata.version("mloopforml")
 
 
 def test_no_runtime_deps_beyond_numpy_scipy():
-    """Importing mloopforml must not pull in heavy ML frameworks (PKG-04).
+    """Importing mloopforml must not pull in heavy ML frameworks.
 
     Tested in a subprocess to avoid contamination from other tests that
     exercise the optimizer (which lazily imports M-LOOP/TensorFlow).
@@ -31,7 +31,8 @@ def test_no_runtime_deps_beyond_numpy_scipy():
             "-c",
             (
                 "import mloopforml, sys; "
-                "bad = [m for m in ['torch', 'tensorflow', 'sklearn'] if m in sys.modules]; "
+                "heavy = ['torch', 'tensorflow', 'sklearn']; "
+                "bad = [m for m in heavy if m in sys.modules]; "
                 "print('BAD:', bad) if bad else print('OK')"
             ),
         ],

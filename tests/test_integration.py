@@ -12,7 +12,6 @@ import pytest
 
 import mloopforml as mloop
 
-
 # ── Shared fixtures ───────────────────────────────────────────────────────────
 
 
@@ -50,32 +49,32 @@ def maximize_objective():
     return _obj
 
 
-# ── API-06: calling decorated function blocks and returns OptimizeResult ──────
+# ── calling decorated function blocks and returns OptimizeResult ──────
 
 
 def test_optimize_returns_result(simple_objective):
-    """API-06: calling decorated function returns OptimizeResult."""
+    """calling decorated function returns OptimizeResult."""
     result = simple_objective()
     assert isinstance(result, mloop.OptimizeResult)
     assert isinstance(result.best_params, dict)
     assert isinstance(result.best_score, float)
 
 
-# ── OPT-01: num_training_runs trials in bootstrap phase ───────────────────────
+# ── num_training_runs trials in bootstrap phase ───────────────────────
 
 
 def test_num_training_runs(simple_objective):
-    """OPT-01: max_iterations=5 means 5 total trials (TRAIN + OPT)."""
+    """max_iterations=5 means 5 total trials (TRAIN + OPT)."""
     result = simple_objective()
     assert len(result.all_costs) == 5
     assert len(result.all_params) == 5
 
 
-# ── OPT-02: NeuralNetController backend is used ───────────────────────────────
+# ── NeuralNetController backend is used ───────────────────────────────
 
 
 def test_neural_net_backend():
-    """OPT-02: create_controller uses controller_type='neural_net' → NeuralNetController."""
+    """create_controller uses controller_type='neural_net' → NeuralNetController."""
 
     @mloop.optimize(
         params={"x": (0.0, 6.0)},
@@ -92,11 +91,11 @@ def test_neural_net_backend():
     assert len(result.all_costs) == 5
 
 
-# ── OPT-03: all proposed params stay within declared bounds ───────────────────
+# ── all proposed params stay within declared bounds ───────────────────
 
 
 def test_params_within_bounds():
-    """OPT-03: all trial params are within [min, max] bounds."""
+    """all trial params are within [min, max] bounds."""
 
     @mloop.optimize(
         params={"x": (1.0, 4.0), "y": (0.5, 2.5)},
@@ -118,11 +117,11 @@ def test_params_within_bounds():
         )
 
 
-# ── OPT-05: scores in result are in user space (not normalized) ───────────────
+# ── scores in result are in user space (not normalized) ───────────────
 
 
 def test_result_scores_in_user_space(maximize_objective):
-    """OPT-05: best_score is in user's score space (not M-LOOP's normalized cost)."""
+    """best_score is in user's score space (not M-LOOP's normalized cost)."""
     result = maximize_objective()
     # maximize -(x-3)^2 is always <= 0 for any x in [0, 6]
     assert result.best_score <= 0.0, (
@@ -130,11 +129,11 @@ def test_result_scores_in_user_space(maximize_objective):
     )
 
 
-# ── OPT-06: exception in objective → bad trial, run continues ─────────────────
+# ── exception in objective → bad trial, run continues ─────────────────
 
 
 def test_exception_handling():
-    """OPT-06: exception in objective raises WARNING and marks trial bad; run continues."""
+    """exception in objective raises WARNING and marks trial bad; run continues."""
     call_count = {"n": 0}
 
     @mloop.optimize(
@@ -161,11 +160,11 @@ def test_exception_handling():
     assert not math.isnan(result.all_costs[0])
 
 
-# ── OBS-01: trial log line format ─────────────────────────────────────────────
+# ── trial log line format ─────────────────────────────────────────────
 
 
 def test_trial_log_format(simple_objective, capsys):
-    """OBS-01: each completed trial emits '[Trial N/M LABEL] params={...} score=X.XXX (best: X.XXX)'."""
+    """Each completed trial logs its params, score and the best score so far."""
     simple_objective()
     captured = capsys.readouterr()
     output = captured.out
@@ -179,11 +178,11 @@ def test_trial_log_format(simple_objective, capsys):
         assert re.search(pattern, line), f"Line doesn't match format: {line!r}"
 
 
-# ── OBS-02: TRAIN vs OPT labels ───────────────────────────────────────────────
+# ── TRAIN vs OPT labels ───────────────────────────────────────────────
 
 
 def test_trial_labels(simple_objective, capsys):
-    """OBS-02: first num_training_runs trials labeled TRAIN, subsequent labeled OPT."""
+    """first num_training_runs trials labeled TRAIN, subsequent labeled OPT."""
     simple_objective()
     captured = capsys.readouterr()
     output = captured.out
@@ -198,11 +197,11 @@ def test_trial_labels(simple_objective, capsys):
         assert "OPT" in line, f"Expected OPT label in: {line!r}"
 
 
-# ── EX-01: examples/quickstart.py runs to completion ─────────────────────────
+# ── examples/quickstart.py runs to completion ─────────────────────────
 
 
 def test_quickstart_example():
-    """EX-01: examples/quickstart.py runs to completion without error."""
+    """examples/quickstart.py runs to completion without error."""
     import pathlib
 
     quickstart_path = pathlib.Path("examples/quickstart.py")

@@ -1,4 +1,4 @@
-"""Tests for OptimizeResult frozen dataclass (RES-01, RES-02)."""
+"""Tests for OptimizeResult frozen dataclass."""
 
 import math
 
@@ -10,7 +10,7 @@ from mloopforml import OptimizeResult
 
 
 def test_optimize_result_constructs():
-    """OptimizeResult builds with all 4 fields accessible (RES-01)."""
+    """OptimizeResult builds with all 4 fields accessible."""
     result = OptimizeResult(
         best_params={"lr": 0.05},
         best_score=0.95,
@@ -24,7 +24,7 @@ def test_optimize_result_constructs():
 
 
 def test_optimize_result_is_immutable():
-    """Assigning to any field raises FrozenInstanceError (RES-02)."""
+    """Assigning to any field raises FrozenInstanceError."""
     result = OptimizeResult(
         best_params={"lr": 0.05},
         best_score=0.95,
@@ -36,7 +36,7 @@ def test_optimize_result_is_immutable():
 
 
 def test_optimize_result_nan_cost():
-    """all_costs can store float('nan') — NaN convention for failed trials (RES-01)."""
+    """all_costs can store float('nan') — NaN convention for failed trials."""
     result = OptimizeResult(
         best_params={"lr": 0.05},
         best_score=0.95,
@@ -47,7 +47,7 @@ def test_optimize_result_nan_cost():
 
 
 def test_optimize_result_top_level_import():
-    """from mloopforml import OptimizeResult works as a top-level export (RES-01)."""
+    """from mloopforml import OptimizeResult works as a top-level export."""
     # The import at the top of this module already validates this;
     # this test makes the assertion explicit.
     assert OptimizeResult is not None

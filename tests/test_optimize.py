@@ -1,4 +1,4 @@
-"""Tests for optimize() decorator factory (API-01 through API-08)."""
+"""Tests for optimize() decorator factory."""
 
 import pytest
 
@@ -8,7 +8,7 @@ import mloopforml as mloop
 
 
 def test_decorate_function_no_error():
-    """Decorating a function with valid args raises no error (API-01–05)."""
+    """Decorating a function with valid args raises no error."""
 
     @mloop.optimize(
         params={"lr": (0.001, 0.1)},
@@ -23,12 +23,12 @@ def test_decorate_function_no_error():
 
 
 def test_import_module_no_error():
-    """import mloopforml as mloop does not raise; optimize is callable (API-07)."""
+    """import mloopforml as mloop does not raise; optimize is callable."""
     assert callable(mloop.optimize)
 
 
 def test_seed_none_accepted():
-    """seed=None is accepted — produces a callable (API-05)."""
+    """seed=None is accepted — produces a callable."""
 
     @mloop.optimize(params={"lr": (0.001, 0.1)}, seed=None)
     def fn(lr):
@@ -38,7 +38,7 @@ def test_seed_none_accepted():
 
 
 def test_seed_int_accepted():
-    """seed=42 (integer) is accepted — produces a callable (API-05)."""
+    """seed=42 (integer) is accepted — produces a callable."""
 
     @mloop.optimize(params={"lr": (0.001, 0.1)}, seed=42)
     def fn(lr):
@@ -49,7 +49,7 @@ def test_seed_int_accepted():
 
 @pytest.mark.parametrize("direction", ["minimize", "min", "maximize", "max"])
 def test_all_directions_accepted(direction):
-    """All valid direction strings are accepted (API-04)."""
+    """All valid direction strings are accepted."""
 
     @mloop.optimize(params={"lr": (0.001, 0.1)}, direction=direction)
     def fn(lr):
@@ -62,43 +62,43 @@ def test_all_directions_accepted(direction):
 
 
 def test_params_inverted_bounds_raises():
-    """params with lo >= hi raises ValueError with 'min' in message (API-08)."""
+    """params with lo >= hi raises ValueError with 'min' in message."""
     with pytest.raises(ValueError, match="min"):
         mloop.optimize(params={"lr": (0.1, 0.001)})
 
 
 def test_params_empty_dict_raises():
-    """params={} raises ValueError with 'non-empty dict' in message (API-08)."""
+    """params={} raises ValueError with 'non-empty dict' in message."""
     with pytest.raises(ValueError, match="non-empty dict"):
         mloop.optimize(params={})
 
 
 def test_params_non_numeric_bounds_raises():
-    """String bounds raise ValueError with 'numeric' in message (API-08)."""
+    """String bounds raise ValueError with 'numeric' in message."""
     with pytest.raises(ValueError, match="numeric"):
         mloop.optimize(params={"lr": ("fast", "slow")})
 
 
 def test_params_not_tuple_raises():
-    """Scalar bound raises ValueError matching '(min, max) tuple' (API-08)."""
+    """Scalar bound raises ValueError matching '(min, max) tuple'."""
     with pytest.raises(ValueError, match=r"\(min, max\) tuple"):
         mloop.optimize(params={"lr": 0.01})
 
 
 def test_params_equal_bounds_raises():
-    """params with equal bounds raises ValueError with 'min' in message (API-08)."""
+    """params with equal bounds raises ValueError with 'min' in message."""
     with pytest.raises(ValueError, match="min"):
         mloop.optimize(params={"lr": (0.1, 0.1)})
 
 
 def test_params_infinite_bound_raises():
-    """params with inf bound raises ValueError with 'finite' in message (API-08)."""
+    """params with inf bound raises ValueError with 'finite' in message."""
     with pytest.raises(ValueError, match="finite"):
         mloop.optimize(params={"lr": (float("inf"), 1.0)})
 
 
 def test_params_validation_at_decoration_time():
-    """Validation fires before any function is decorated (API-07, API-08)."""
+    """Validation fires before any function is decorated."""
     with pytest.raises(ValueError):
         mloop.optimize(params={"lr": (0.1, 0.001)})  # error before decorator is applied
 
@@ -107,7 +107,7 @@ def test_params_validation_at_decoration_time():
 
 
 def test_invalid_direction_raises():
-    """direction='up' raises ValueError with 'direction must be' in message (API-04)."""
+    """direction='up' raises ValueError with 'direction must be' in message."""
     with pytest.raises(ValueError, match="direction must be"):
         mloop.optimize(params={"lr": (0.001, 0.1)}, direction="up")
 
@@ -116,13 +116,13 @@ def test_invalid_direction_raises():
 
 
 def test_seed_float_raises():
-    """seed=3.7 (float) raises ValueError with 'integer or None' in message (API-05)."""
+    """seed=3.7 (float) raises ValueError with 'integer or None' in message."""
     with pytest.raises(ValueError, match="integer or None"):
         mloop.optimize(params={"lr": (0.001, 0.1)}, seed=3.7)
 
 
 def test_seed_bool_raises():
-    """seed=True (bool, even though subclass of int) raises ValueError (API-05)."""
+    """seed=True (bool, even though subclass of int) raises ValueError."""
     with pytest.raises(ValueError, match="integer or None"):
         mloop.optimize(params={"lr": (0.001, 0.1)}, seed=True)
 
@@ -131,19 +131,19 @@ def test_seed_bool_raises():
 
 
 def test_max_iterations_zero_raises():
-    """max_iterations=0 raises ValueError (API-03)."""
+    """max_iterations=0 raises ValueError."""
     with pytest.raises(ValueError):
         mloop.optimize(params={"lr": (0.001, 0.1)}, max_iterations=0)
 
 
 def test_max_iterations_negative_raises():
-    """max_iterations=-1 raises ValueError (API-03)."""
+    """max_iterations=-1 raises ValueError."""
     with pytest.raises(ValueError):
         mloop.optimize(params={"lr": (0.001, 0.1)}, max_iterations=-1)
 
 
 def test_max_iterations_string_raises():
-    """max_iterations='fifty' raises ValueError (API-03)."""
+    """max_iterations='fifty' raises ValueError."""
     with pytest.raises(ValueError):
         mloop.optimize(params={"lr": (0.001, 0.1)}, max_iterations="fifty")
 
@@ -205,7 +205,7 @@ def test_mloop_config_direction_sign_minimize():
 
 
 def test_mloop_config_params_is_deep_copy():
-    """Mutating original params post-decoration leaves _mloop_config intact (API-08)."""
+    """Mutating original params post-decoration leaves _mloop_config intact."""
     original = {"lr": (0.001, 0.1)}
 
     @mloop.optimize(params=original)

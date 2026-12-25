@@ -34,7 +34,7 @@ from typing import Any
 
 
 def _validate_params(params: dict[str, Any]) -> None:
-    """Validate the params dict at decoration time (API-08)."""
+    """Validate the params dict at decoration time."""
     if not isinstance(params, dict) or len(params) == 0:
         raise ValueError(
             "params must be a non-empty dict mapping parameter names to "
@@ -71,7 +71,7 @@ def _validate_params(params: dict[str, Any]) -> None:
 
 
 def _validate_direction(direction: str) -> None:
-    """Validate direction string (API-04)."""
+    """Validate direction string."""
     valid = {"minimize", "min", "maximize", "max"}
     if direction not in valid:
         raise ValueError(
@@ -80,7 +80,7 @@ def _validate_direction(direction: str) -> None:
 
 
 def _validate_seed(seed: Any) -> None:
-    """Validate seed is int (not bool) or None (API-05)."""
+    """Validate seed is int (not bool) or None."""
     if seed is not None:
         if isinstance(seed, bool) or not isinstance(seed, int):
             raise ValueError(
@@ -90,7 +90,7 @@ def _validate_seed(seed: Any) -> None:
 
 
 def _validate_max_iterations(max_iterations: Any) -> None:
-    """Validate max_iterations is a positive integer (API-03)."""
+    """Validate max_iterations is a positive integer."""
     if (
         isinstance(max_iterations, bool)
         or not isinstance(max_iterations, int)
@@ -102,7 +102,7 @@ def _validate_max_iterations(max_iterations: Any) -> None:
 
 
 def _validate_num_training_runs(num_training_runs: Any) -> None:
-    """Validate num_training_runs is a positive integer (OPT-01)."""
+    """Validate num_training_runs is a positive integer."""
     if (
         isinstance(num_training_runs, bool)
         or not isinstance(num_training_runs, int)
@@ -233,7 +233,7 @@ def optimize(
     """Decorator factory that declares a hyperparameter search over *params*.
 
     Validation runs immediately (at factory-call time), before any function
-    is decorated (API-07, API-08).
+    is decorated.
 
     Parameters
     ----------
