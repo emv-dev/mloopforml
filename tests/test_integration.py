@@ -222,3 +222,49 @@ def test_quickstart_example():
     assert "Optimization complete!" in result.stdout
     assert "Best score:" in result.stdout
     assert "Best params:" in result.stdout
+
+
+# ── seed and wait_for_model reach M-LOOP ──────────────────────────────
+
+
+def _bootstrap_only(seed):
+    @mloop.optimize(
+        params={"x": (-1.0, 1.0), "y": (-1.0, 1.0)},
+        max_iterations=3,
+        num_training_runs=3,
+        seed=seed,
+    )
+    def obj(x, y):
+        return x**2 + y**2
+
+    return [tuple(round(v, 12) for v in p.values()) for p in obj().all_params]
+
+
+def test_seed_makes_bootstrap_trials_reproducible():
+    assert _bootstrap_only(123) == _bootstrap_only(123)
+    assert _bootstrap_only(123) != _bootstrap_only(124)
+
+
+def test_wait_for_model_sets_no_delay(monkeypatch):
+    import mloop.controllers as mlc
+
+    seen = {}
+    original = mlc.create_controller
+
+    def spy(*args, **kwargs):
+        seen.update(kwargs)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(mlc, "create_controller", spy)
+
+    @mloop.optimize(
+        params={"x": (0.0, 1.0)},
+        max_iterations=2,
+        num_training_runs=2,
+        wait_for_model=False,
+    )
+    def obj(x):
+        return x
+
+    obj()
+    assert seen["no_delay"] is True

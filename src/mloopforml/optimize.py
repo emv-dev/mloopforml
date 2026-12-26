@@ -22,10 +22,12 @@ M-LOOP and rich are imported lazily inside wrapper() and _MLOOPInterface so
 that ``import mloopforml`` does not pull in TensorFlow (M-LOOP's heavy dep).
 """
 
+import contextlib
 import copy
 import functools
 import logging
 import math
+import random
 import threading
 from collections.abc import Callable
 from typing import Any
@@ -220,6 +222,29 @@ def _build_result(controller: Any, cfg: dict, param_names: list[str]) -> Any:
     )
 
 
+@contextlib.contextmanager
+def _seeded(seed: int | None):
+    """Seed the generators M-LOOP's bootstrap learners draw from, then restore them.
+
+    M-LOOP's trainers run as threads in this process and draw from the
+    module-level generator ``mloop.utilities.rng``, so replacing it is enough.
+    """
+    if seed is None:
+        yield
+        return
+    import mloop.utilities as _mlu
+    import numpy as np
+
+    saved_rng, saved_state = _mlu.rng, random.getstate()
+    _mlu.rng = np.random.default_rng(seed)
+    random.seed(seed)
+    try:
+        yield
+    finally:
+        _mlu.rng = saved_rng
+        random.setstate(saved_state)
+
+
 # ─── Public factory ───────────────────────────────────────────────────────────
 
 
@@ -229,6 +254,7 @@ def optimize(
     direction: str = "minimize",
     seed: int | None = None,
     num_training_runs: int = 1,
+    wait_for_model: bool = True,
 ) -> Callable:
     """Decorator factory that declares a hyperparameter search over *params*.
 
@@ -245,10 +271,18 @@ def optimize(
     direction:
         ``"minimize"`` / ``"min"`` or ``"maximize"`` / ``"max"``.
     seed:
-        Integer random seed for reproducibility, or ``None`` for unseeded.
+        Integer seed for the random bootstrap trials, or ``None`` for unseeded.
+        The bootstrap phase is then reproducible; the neural net trains in its
+        own process, so its later suggestions can still vary between runs.
     num_training_runs:
         Number of random bootstrap trials before the neural-net surrogate
         activates. Must be a positive integer. Defaults to 1.
+    wait_for_model:
+        If ``True`` (the default), every trial after the bootstrap phase waits
+        for the neural net's suggestion. If ``False``, M-LOOP fills in with its
+        differential-evolution trainer whenever the net is still fitting, which
+        is faster in wall time but means a fast objective may finish before the
+        net proposes anything.
 
     Returns
     -------
@@ -265,6 +299,8 @@ def optimize(
     _validate_seed(seed)
     _validate_max_iterations(max_iterations)
     _validate_num_training_runs(num_training_runs)
+    if not isinstance(wait_for_model, bool):
+        raise TypeError(f"wait_for_model must be a bool, got {wait_for_model!r}.")
 
     # ── Compute direction sign ────────────────────────────────────────────────
     direction_sign = -1 if direction in ("minimize", "min") else 1
@@ -307,22 +343,24 @@ def optimize(
                 lock=lock,
             )
 
-            # 5. Build controller — suppress all file side-effects
-            controller = _mlc.create_controller(
-                interface,
-                controller_type="neural_net",
-                max_num_runs=cfg["max_iterations"],
-                num_params=len(param_names),
-                min_boundary=[b[0] for b in cfg["params"].values()],
-                max_boundary=[b[1] for b in cfg["params"].values()],
-                num_training_runs=cfg["num_training_runs"],
-                visualizations=False,
-                controller_archive_filename=None,  # no M-LOOP_archives/
-                log_filename=None,  # no M-LOOP_logs/
-            )
+            with _seeded(cfg["seed"]):
+                # 5. Build controller — suppress all file side-effects
+                controller = _mlc.create_controller(
+                    interface,
+                    controller_type="neural_net",
+                    max_num_runs=cfg["max_iterations"],
+                    num_params=len(param_names),
+                    min_boundary=[b[0] for b in cfg["params"].values()],
+                    max_boundary=[b[1] for b in cfg["params"].values()],
+                    num_training_runs=cfg["num_training_runs"],
+                    no_delay=not cfg["wait_for_model"],
+                    visualizations=False,
+                    controller_archive_filename=None,  # no M-LOOP_archives/
+                    log_filename=None,  # no M-LOOP_logs/
+                )
 
-            # 6. Run optimization (blocks until max_iterations complete)
-            controller.optimize()
+                # 6. Run optimization (blocks until max_iterations complete)
+                controller.optimize()
 
             # 7. Assemble and return result
             return _build_result(controller, cfg, param_names)
@@ -334,6 +372,7 @@ def optimize(
             "direction_sign": direction_sign,
             "seed": seed,
             "num_training_runs": num_training_runs,
+            "wait_for_model": wait_for_model,
         }
         return wrapper
 

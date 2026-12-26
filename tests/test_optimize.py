@@ -171,6 +171,7 @@ def test_mloop_config_keys_present():
         "direction_sign",
         "seed",
         "num_training_runs",
+        "wait_for_model",
     }
 
 
@@ -214,3 +215,13 @@ def test_mloop_config_params_is_deep_copy():
 
     original["lr"] = (0.5, 0.9)  # mutate after decoration
     assert fn._mloop_config["params"]["lr"] == (0.001, 0.1)  # unchanged
+
+
+def test_wait_for_model_defaults_to_true_and_is_validated():
+    @mloop.optimize(params={"lr": (0.001, 0.1)})
+    def fn(lr):
+        return lr
+
+    assert fn._mloop_config["wait_for_model"] is True
+    with pytest.raises(TypeError):
+        mloop.optimize(params={"lr": (0.001, 0.1)}, wait_for_model="yes")
